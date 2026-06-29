@@ -1,0 +1,54 @@
+ <div class="container-fluid px-4">
+
+                        <h1 class="mt-4">Dashboard</h1>
+                        <div *ngIf="isLoading" class="text-center p-5">
+                            Memuat Data....
+                        </div>
+                        <div *ngIf="errorMsg" class="alert alert-danger">
+                            {{errorMsg}}
+                        </div>
+                        <ol class="breadcrumb mb-4">
+                            <li class="breadcrumb-item active">Dashboard</li>
+                        </ol>
+                        <div class="row">
+                            <div class="col-xl-3 col-md-6">
+                                <div class="card bg-primary text-white mb-4">
+                                    <div class="card-body">Jumlah Customers</div>
+                                    <div class="card-footer d-flex align-items-center justify-content-between">
+                                       
+                                        <div class="small text-white">{{stats.customers ?? 0}}</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-md-6">
+                                <div class="card bg-warning text-white mb-4">
+                                    <div class="card-body">Jumlah Leads</div>
+                                    <div class="card-footer d-flex align-items-center justify-content-between">
+                                       
+                                        <div class="small text-white">{{stats.leads ?? 0}}</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-md-6">
+                                <div class="card bg-success text-white mb-4">
+                                    <div class="card-body">Jumlah Deals</div>
+                                    <div class="card-footer d-flex align-items-center justify-content-between">
+                                      
+                                        <div class="small text-white">{{stats.deals ?? 0}}</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-xl-3 col-md-6" *ngIf="isAdmin">
+                                <div class="card bg-danger text-white mb-4">
+                                    <div class="card-body">Danger Card</div>
+                                    <div class="card-footer d-flex align-items-center justify-content-between">
+                                        <a class="small text-white stretched-link" href="#">View Details</a>
+                                        <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        </div>
+                        

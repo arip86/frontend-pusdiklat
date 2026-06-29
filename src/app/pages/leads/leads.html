@@ -1,0 +1,140 @@
+<!-- ── PESAN SUKSES ─────────────────────────────────────── -->
+<div *ngIf="successMsg" class="alert alert-success alert-dismissible">
+  {{ successMsg }}
+  <button type="button" class="btn-close" (click)="successMsg = ''"></button>
+</div>
+
+<!-- ══════════════════ LIST ══════════════════ -->
+<div [hidden]="view !== 'list'">
+  <div class="container-fluid px-4">
+    <h1 class="mt-4">Data Leads</h1>
+    <div class="card mb-4">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span>Daftar Leads</span>
+       
+      </div>
+      <div class="card-body">
+
+        <div *ngIf="isLoading" class="text-center p-4">
+          <p class="text-muted">Memuat data...</p>
+        </div>
+
+        <div *ngIf="errorMsg" class="alert alert-danger">{{ errorMsg }}</div>
+
+        <table *ngIf="!isLoading" class="table" #leadsTable>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Customer</th>
+              <th>Source</th>
+              <th>Status Lead</th>
+              <th>Stage Deal</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let l of leads">
+              <td>{{ l.title }}</td>
+              <td>{{ l.customer_name || '-' }}</td>
+              <td>{{ l.source || '-' }}</td>
+              <td>{{ l.status }}</td>
+              <td>{{ l.deal_stage || 'Pending' }}</td>
+              <td>
+                <button class="btn btn-warning btn-sm me-1"
+                        data-action="edit" [attr.data-id]="l.id">Edit</button>
+                <button class="btn btn-danger btn-sm"
+                        data-action="delete" [attr.data-id]="l.id">Hapus</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ FORM EDIT ══════════════════ -->
+<div [hidden]="view !== 'edit'">
+  <div class="container-fluid px-4">
+    <h1 class="mt-4">Edit Lead</h1>
+    <div class="card shadow-lg border-0 rounded-lg mt-4">
+      <div class="card-header">
+        <h3 class="text-center font-weight-light my-4">Form Edit Lead</h3>
+      </div>
+      <div class="card-body">
+
+        <div *ngIf="errorMsg" class="alert alert-danger">{{ errorMsg }}</div>
+
+        <form [formGroup]="editForm" (ngSubmit)="submitUpdate()">
+
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <div class="form-floating mb-3">
+                <select class="form-select" id="editCustomer" formControlName="customer_id">
+                  <option value="">-- Pilih Customer --</option>
+                  <option *ngFor="let c of customers" [value]="c.id">{{ c.name }}</option>
+                </select>
+                <label for="editCustomer">Customer</label>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-floating mb-3">
+                <input class="form-control" id="editTitle" formControlName="title"
+                       type="text" placeholder="Title" />
+                <label for="editTitle">Title</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <div class="form-floating mb-3">
+                <input class="form-control" id="editSource" formControlName="source"
+                       type="text" placeholder="Source" />
+                <label for="editSource">Source</label>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="form-floating">
+                <select class="form-select" id="editStatus" formControlName="status">
+                  <option value="New">New</option>
+                  <option value="Contacted">Contacted</option>
+                  <option value="Qualified">Qualified</option>
+                  <option value="Lost">Lost</option>
+                </select>
+                <label for="editStatus">Status Lead</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <div class="form-floating">
+                <input class="form-control" id="editDealValue" formControlName="deal_value"
+                       type="number" placeholder="0" />
+                <label for="editDealValue">Nilai Deal (Rp)</label>
+              </div>
+              <small class="text-muted ms-1">Otomatis update ke tabel deals</small>
+            </div>
+          </div>
+
+          <div class="form-floating mb-3">
+            <textarea class="form-control" id="editNotes" formControlName="notes"
+                      placeholder="Notes" style="height:100px"></textarea>
+            <label for="editNotes">Notes</label>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary"
+                    [disabled]="editForm.invalid || isSaving">
+              {{ isSaving ? 'Menyimpan...' : 'Update' }}
+            </button>
+            <button type="button" class="btn btn-danger" (click)="backToList()">Batal</button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
