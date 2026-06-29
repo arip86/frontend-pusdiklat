@@ -1,0 +1,11 @@
+{
+  "routes": {
+    "/": {},
+    "/customers": {},
+    "/dashboard": {},
+    "/deals": {},
+    "/leads": {},
+    "/login": {},
+    "/register": {}
+  }
+}
